@@ -1,4 +1,5 @@
 from enum import StrEnum
+from functools import cache
 
 from langchain_community.vectorstores import Chroma, FAISS
 from langchain_core.documents import Document

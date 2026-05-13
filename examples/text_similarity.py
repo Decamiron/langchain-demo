@@ -1,3 +1,5 @@
+from pprint import pprint
+
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 from langchain_core.vectorstores import VectorStore
@@ -12,7 +14,7 @@ def run(
     query: str,
     vector_store_type: VectorStoreType,
     embedding_model_type: EmbeddingModelType,
-) -> None:
+) -> list[Document]:
     documents: list[Document] = load_txt("test.txt")
     chunks: list[Document] = split_documents(documents)
     model: Embeddings = get_embedding_model(embedding_model_type)
@@ -21,10 +23,11 @@ def run(
         model,
         vector_store_type,
     )
-    results = vector_store.similarity_search(query, k=1)
-    print(f"Search Result {results}")
+    results = vector_store.similarity_search_with_score(query, k=4)
+    pprint(f"Search Result {results}")
 
     ### Retriever
     retriever = vector_store.as_retriever()
     retriever_documents: list[Document] = retriever.invoke(query)
-    print(f"Retriever Result {retriever_documents}")
+    pprint(f"Retriever Result {retriever_documents}")
+    return retriever_documents

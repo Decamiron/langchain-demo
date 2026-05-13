@@ -2,7 +2,6 @@ from enum import StrEnum
 from functools import cache
 
 from langchain_core.embeddings import Embeddings
-from langchain_core.language_models import BaseChatModel
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
@@ -10,12 +9,10 @@ import config
 from config import CHAT_GPT_MODEL, EMBEDDING_DIMENSIONS, EMBEDDING_MODEL
 
 
-class EmbeddingModelType(StrEnum):
-    OPEN_AI = "open_ai"
-    HUGGING_FACE = "hugging_face"
+### Chat Models
 
 
-class ModelType(str, StrEnum):
+class ModelType(StrEnum):
     OPEN_AI = "open_ai"
 
 
@@ -24,10 +21,19 @@ def get_open_ai_chat_model() -> ChatOpenAI:
     return ChatOpenAI(model=CHAT_GPT_MODEL, temperature=0.0)
 
 
-def get_chat_model(model_type: ModelType = ModelType.OPEN_AI) -> BaseChatModel:
+def get_chat_model(model_type: ModelType) -> ChatOpenAI:
     match model_type:
         case ModelType.OPEN_AI:
             return get_open_ai_chat_model()
+    raise ValueError(f"Model type {model_type} not supported")
+
+
+### Embedding Models
+
+
+class EmbeddingModelType(StrEnum):
+    OPEN_AI = "open_ai"
+    HUGGING_FACE = "hugging_face"
 
 
 @cache
