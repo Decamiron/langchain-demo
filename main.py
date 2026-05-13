@@ -25,17 +25,28 @@ def main() -> None:
         )
 
     if False:
-        say_hello_to_ai(ModelType.OPEN_AI)
+        say_hello_to_ai(ModelType.OPEN_AI_4_NANO)
 
     if False:
         translate_word_to_english("лимузин")
 
     if True:
-        res = retriever_documents_example(
-            # or
-            # "The name of the first girl who successfully launch a submarine?"
-            "I saw smth about the movie in the text. Remind me what the movie is it?"
-        )
+        res: Any = None
+        query: Optional[str] = base_window()
+
+        if not query or query.strip() == "":
+            st.info("Please enter a question")
+            return
+
+        with st.spinner("Thinking..."):
+            res = retriever_documents_example(
+                query
+                # or
+                # "The name of the first girl who successfully launch a submarine?"
+                # "I saw smth about the movie in the text. Remind me what the movie is it?"
+            )
+
+        st.markdown(res or "No results")
 
     if False:
         json_splitter()

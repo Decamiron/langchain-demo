@@ -44,7 +44,7 @@ def say_hello_to_ai(model_type: ModelType) -> str:
 def translate_word_to_english(_word: str) -> str | list[str | dict]:
     word = _word.strip().lower()
 
-    model = get_chat_model(ModelType.OPEN_AI)
+    model = get_chat_model(ModelType.OPEN_AI_4_NANO)
     chain = get_translate_to_eng_prompt() | model
 
     response = chain.invoke({"word": word})
@@ -67,7 +67,7 @@ def retriever_documents_example(query: str) -> str:
 
     retriever: VectorStoreRetriever = vector_store.as_retriever()
 
-    model = get_chat_model(ModelType.OPEN_AI)
+    model = get_chat_model(ModelType.OPEN_AI_4_NANO)
     prompt = get_answer_questions_prompt()
 
     document_chain = create_stuff_documents_chain(model, prompt)
