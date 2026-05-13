@@ -1,0 +1,28 @@
+[project]
+name = "langchain-demo"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "bs4>=0.0.2",
+    "chromadb>=1.5.9",
+    "langchain>=1.2.18",
+    "langchain-community>=0.4.1",
+    "langchain-huggingface>=1.2.2",
+    "langchain-openai>=1.1.8",
+    "langchain-text-splitters>=1.1.2",
+    "langgraph>=1.1.10",
+    "mypy>=2.1.0",
+    "pypdf>=6.11.0",
+    "python-dotenv>=1.2.2",
+    "ruff>=0.15.12",
+    "sentence-transformers>=5.5.0",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
