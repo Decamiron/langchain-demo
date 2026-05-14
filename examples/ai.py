@@ -56,7 +56,7 @@ def translate_word_to_english(_word: str) -> str | list[str | dict]:
 
 
 def retriever_documents_example(query: str) -> str:
-    documents: list[Document] = load_txt("test.txt")
+    documents: list[Document] = load_txt("txt/test.txt")
     chunks: list[Document] = split_documents(documents)
     embedding_model: Embeddings = get_embedding_model(EmbeddingModelType.OPEN_AI)
     vector_store: VectorStore = build_vector_store(

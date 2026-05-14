@@ -1,14 +1,14 @@
 from langchain_huggingface import HuggingFaceEmbeddings
-
-import config
+from utils.models import EmbeddingModelType
 
 
 def run():
     model: HuggingFaceEmbeddings = HuggingFaceEmbeddings(
-        model_name=config.HF_EMBEDDING_MODEL, cache_folder=".models/embeddings"
+        model_name=EmbeddingModelType.HUGGING_FACE.value,
+        cache_folder=".models/embeddings",
     )
     text: str = ""
-    with open("test.txt", "r") as f:
+    with open("txt/test.txt", "r") as f:
         text = f.read()
 
     query_res: list[float] = model.embed_query(text)

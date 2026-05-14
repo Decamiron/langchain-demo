@@ -15,7 +15,7 @@ def run(
     vector_store_type: VectorStoreType,
     embedding_model_type: EmbeddingModelType,
 ) -> list[Document]:
-    documents: list[Document] = load_txt("test.txt")
+    documents: list[Document] = load_txt("txt/test.txt")
     chunks: list[Document] = split_documents(documents)
     model: Embeddings = get_embedding_model(embedding_model_type)
     vector_store: VectorStore = build_vector_store(
