@@ -1,4 +1,6 @@
 from langchain_huggingface import HuggingFaceEmbeddings
+
+import config
 from utils.models import EmbeddingModelType
 
 
@@ -8,7 +10,7 @@ def run():
         cache_folder=".models/embeddings",
     )
     text: str = ""
-    with open("txt/test.txt", "r") as f:
+    with open(config.TXT_FILE_PATH, "r") as f:
         text = f.read()
 
     query_res: list[float] = model.embed_query(text)

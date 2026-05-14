@@ -8,6 +8,7 @@ from langchain_core.messages import BaseMessage
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.vectorstores import VectorStore, VectorStoreRetriever
 
+from config import TXT_FILE_PATH
 from utils.chat_prompts import get_translate_to_eng_prompt, get_answer_questions_prompt
 from utils.document_loaders import load_txt
 from utils.models import (
@@ -56,7 +57,7 @@ def translate_word_to_english(_word: str) -> str | list[str | dict]:
 
 
 def retriever_documents_example(query: str) -> str:
-    documents: list[Document] = load_txt("txt/test.txt")
+    documents: list[Document] = load_txt(TXT_FILE_PATH)
     chunks: list[Document] = split_documents(documents)
     embedding_model: Embeddings = get_embedding_model(EmbeddingModelType.OPEN_AI)
     vector_store: VectorStore = build_vector_store(

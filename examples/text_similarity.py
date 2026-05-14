@@ -4,6 +4,7 @@ from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 from langchain_core.vectorstores import VectorStore
 
+from config import TXT_FILE_PATH
 from utils.document_loaders import load_txt
 from utils.models import EmbeddingModelType, get_embedding_model
 from utils.text_splitters import split_documents
@@ -15,7 +16,7 @@ def run(
     vector_store_type: VectorStoreType,
     embedding_model_type: EmbeddingModelType,
 ) -> list[Document]:
-    documents: list[Document] = load_txt("txt/test.txt")
+    documents: list[Document] = load_txt(TXT_FILE_PATH)
     chunks: list[Document] = split_documents(documents)
     model: Embeddings = get_embedding_model(embedding_model_type)
     vector_store: VectorStore = build_vector_store(
